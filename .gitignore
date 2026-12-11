@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# Local application settings, including API credentials
+/sln/NBAHoopAlerts.Cli/appsettings.json
+
 # User-specific files
 *.rsuser
 *.suo

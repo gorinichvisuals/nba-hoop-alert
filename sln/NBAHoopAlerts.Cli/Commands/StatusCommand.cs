@@ -1,8 +1,8 @@
 namespace NBAHoopAlerts.Cli.Commands;
 
-internal static class StatusCommand
+internal sealed class StatusCommand : ICliCommand
 {
-    public static Command Create()
+    public Command Create()
     {
         Command command = new(CommandsConstants.StatusCommand, "Show the current application status.");
         command.SetAction(_ => Console.WriteLine("NBA Hoop Alerts CLI is available."));

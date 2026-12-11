@@ -1,8 +1,8 @@
 namespace NBAHoopAlerts.Cli.Commands;
 
-internal static class AddTeamCommand
+internal sealed class AddTeamCommand(TeamRegistrationService<MatchInfo> teamRegistrationService) : ICliCommand
 {
-    public static Command Create(TeamRegistrationService<object> teamRegistrationService)
+    public Command Create()
     {
         Argument<string> teamNameArgument = new("team-name")
         {

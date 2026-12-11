@@ -22,7 +22,7 @@ public sealed class TeamMatchStore<TMatch> where TMatch : notnull
         ArgumentException.ThrowIfNullOrWhiteSpace(team);
         ArgumentNullException.ThrowIfNull(matches);
 
-        _matchesByTeam[team] = [.. matches];
+        _matchesByTeam[team.Trim()] = [.. matches];
     }
     
     public IReadOnlyList<TMatch> GetTeamMatches(string team)
@@ -35,4 +35,10 @@ public sealed class TeamMatchStore<TMatch> where TMatch : notnull
     }
 
     public IReadOnlyList<string> GetTeamNames() => _matchesByTeam.Keys.ToArray();
+
+    public IReadOnlyDictionary<string, IReadOnlyList<TMatch>> GetSnapshot() =>
+        _matchesByTeam.ToDictionary(
+            entry => entry.Key,
+            entry => (IReadOnlyList<TMatch>)entry.Value.ToArray(),
+            StringComparer.OrdinalIgnoreCase);
 }

@@ -1,8 +1,8 @@
 namespace NBAHoopAlerts.Cli.Commands;
 
-internal static class TeamsCommand
+internal sealed class TeamsCommand(TeamMatchStore<MatchInfo> teamMatchStore) : ICliCommand
 {
-    public static Command Create(TeamMatchStore<object> teamMatchStore)
+    public Command Create()
     {
         Command command = new(CommandsConstants.TeamsCommand, "List the tracked NBA teams.");
         
