@@ -1,3 +1,8 @@
 <Solution>
-  <Folder Name="/sln/" />
+  <Folder Name="/sln/">
+    <Project Path="sln/NBAHoopAlerts.Cli/NBAHoopAlerts.Cli.csproj" />
+    <Project Path="sln/NBAHoopAlerts.Contracts/NBAHoopAlerts.Contracts.csproj" />
+    <Project Path="sln/NBAHoopAlerts.Core/NBAHoopAlerts.Core.csproj" />
+    <Project Path="sln/NBAHoopAlerts.Infrastructure/NBAHoopAlerts.Infrastructure.csproj" />
+  </Folder>
 </Solution>
