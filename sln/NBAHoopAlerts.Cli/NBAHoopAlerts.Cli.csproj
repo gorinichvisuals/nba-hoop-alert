@@ -19,4 +19,11 @@
       <ProjectReference Include="..\NBAHoopAlerts.Infrastructure\NBAHoopAlerts.Infrastructure.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <FrameworkReference Include="Microsoft.AspNetCore.App" />
+      <None Update="appsettings.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
 </Project>
