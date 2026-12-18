@@ -62,14 +62,27 @@ public static class CliExtensions
                 "NbaScheduleOptions:RequestTimeoutSeconds must be greater than zero.")
             .ValidateOnStart();
 
+        services.AddOptions<MatchNotificationOptions>()
+            .BindConfiguration(MatchNotificationOptions.SectionName)
+            .Validate(options => options.NotificationWindowHours > 0,
+                "MatchNotificationOptions:NotificationWindowHours must be greater than zero.")
+            .Validate(options => options.StartupCatchUpDelayMinutes >= 0,
+                "MatchNotificationOptions:StartupCatchUpDelayMinutes cannot be negative.")
+            .ValidateOnStart();
+
         services.AddSingleton<TeamMatchStore<MatchInfo>>();
         services.AddSingleton<IScheduleService, ScheduleService>();
+        services.AddSingleton<IMatchNotificationService, MatchNotificationService>();
+        services.AddSingleton<IMatchNotificationSender, WindowsAppNotificationSender>();
         services.AddNbaHoopInfrastructure(
             scheduleOptions.ApiBaseUrl,
             scheduleOptions.ApiKey,
             scheduleOptions.RequestTimeoutSeconds);
+        services.AddHostedService<AppNotificationHostService>();
+        services.AddHostedService<ScheduleStoreInitializationService>();
         services.AddHostedService<NbaScheduleWorker>();
         services.AddHostedService<MatchCleanupWorker>();
+        services.AddHostedService<MatchNotificationWorker>();
     }
 
     private static RootCommand CreateRootCommand(IServiceProvider services)

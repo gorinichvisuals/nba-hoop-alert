@@ -7,15 +7,6 @@ internal sealed class NbaScheduleWorker(
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        try
-        {
-            scheduleService.Initialize();
-        }
-        catch (Exception exception)
-        {
-            logger.LogError(exception, "Failed to restore saved NBA matches.");
-        }
-
         while (!stoppingToken.IsCancellationRequested)
         {
             try
