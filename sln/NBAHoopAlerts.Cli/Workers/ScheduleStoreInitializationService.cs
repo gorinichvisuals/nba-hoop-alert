@@ -12,10 +12,8 @@ internal sealed class ScheduleStoreInitializationService(
             scheduleService.Initialize();
 
             int matchCount = matchStore.GetSnapshot().Values.Sum(matches => matches.Count);
-            logger.LogInformation(
-                "Restored {MatchCount} saved matches for {TeamCount} tracked teams.",
-                matchCount,
-                matchStore.GetTeamNames().Count);
+
+            logger.LogInformation("Restored {MatchCount} saved matches for {TeamCount} tracked teams.", matchCount, matchStore.GetTeamNames().Count);
         }
         catch (Exception exception)
         {

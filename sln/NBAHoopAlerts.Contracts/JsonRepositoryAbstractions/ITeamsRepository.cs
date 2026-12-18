@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Contracts.Teams;
+namespace NBAHoopAlerts.Contracts.JsonRepositoryAbstractions;
 
 public interface ITeamsRepository
 {

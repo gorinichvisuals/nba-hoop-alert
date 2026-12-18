@@ -1,4 +1,6 @@
-namespace NBAHoopAlerts.Infrastructure.Scheduling;
+using NBAHoopAlerts.Contracts.JsonRepositoryAbstractions;
+
+namespace NBAHoopAlerts.Infrastructure.JsonRepositories;
 
 public sealed class JsonMatchesRepository : IMatchesRepository
 {

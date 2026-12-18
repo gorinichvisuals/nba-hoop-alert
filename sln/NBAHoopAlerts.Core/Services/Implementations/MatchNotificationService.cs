@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Core.Notifications;
+namespace NBAHoopAlerts.Core.Services.Implementations;
 
 public sealed class MatchNotificationService(TeamMatchStore<MatchInfo> matchStore) : IMatchNotificationService
 {
