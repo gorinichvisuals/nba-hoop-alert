@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Infrastructure.Teams;
+namespace NBAHoopAlerts.Infrastructure.JsonRepositories;
 
 public sealed class JsonTeamsRepository : ITeamsRepository
 {

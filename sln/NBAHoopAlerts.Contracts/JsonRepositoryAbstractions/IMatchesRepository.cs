@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Contracts.Scheduling;
+namespace NBAHoopAlerts.Contracts.JsonRepositoryAbstractions;
 
 public interface IMatchesRepository
 {

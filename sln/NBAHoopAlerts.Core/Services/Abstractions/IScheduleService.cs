@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Core.Scheduling;
+namespace NBAHoopAlerts.Core.Services.Abstractions;
 
 public interface IScheduleService
 {

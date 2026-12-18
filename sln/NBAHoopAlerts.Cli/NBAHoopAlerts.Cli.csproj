@@ -3,6 +3,9 @@
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <AssemblyName>nba-hoop</AssemblyName>
+        <AssemblyTitle>NBA Hoop Alerts</AssemblyTitle>
+        <Product>NBA Hoop Alerts</Product>
+        <Version>0.1.0</Version>
         <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
         <LangVersion>15</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -25,10 +28,12 @@
       <FrameworkReference Include="Microsoft.AspNetCore.App" />
       <None Update="appsettings.json">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       </None>
-      <None Update="Assets\nba-notification-logo.png">
+      <Content Update="Assets\nba-notification-logo.png">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </None>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </Content>
     </ItemGroup>
 
 </Project>

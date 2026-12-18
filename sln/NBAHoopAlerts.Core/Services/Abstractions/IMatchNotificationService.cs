@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Core.Notifications;
+namespace NBAHoopAlerts.Core.Services.Abstractions;
 
 public interface IMatchNotificationService
 {

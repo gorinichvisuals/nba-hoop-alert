@@ -1,4 +1,4 @@
-namespace NBAHoopAlerts.Core.Teams;
+namespace NBAHoopAlerts.Core.Services.Implementations;
 
 public sealed class TeamRegistrationService<TMatch>(ITeamsRepository teamsRepository, TeamMatchStore<TMatch> teamMatchStore)
     where TMatch : notnull
